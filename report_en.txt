@@ -1,0 +1,26 @@
+Summary:
+Storport (storport.sys) caused a KMODE_EXCEPTION_NOT_HANDLED (C0000005) by accessing invalid memory. Key addresses within storport: 0xffffaf8752a0c8a8, 0xffffaf8752a0c0a8, 0xffffaf8752a0c5e0, 0xffffaf8752a0c0e0. Kernel address seen: 0xfffff8060d80bd4b. Another module at 0xffffb187b9a9ea60 observed.
+
+Hypothesis:
+The storage driver (storport.sys) attempts to access memory that is not present (likely related to pagefile on the device or fast startup restoration). Possible causes: allocation of memory mapped to a missing/removed device or stale pointers after fast-boot resume.
+
+Immediate mitigations tried / recommended:
+- Disable Fast Startup (powercfg -h off)
+- Remove pagefile from the problematic drive or move pagefile to another drive
+- Update/rollback storage drivers and firmware
+
+Files included:
+- 081925-27625-01.dmp
+- compute_rva_output.txt
+- modules_scan_output.txt
+- stack_scan_output.txt
+- report_en.txt (this file)
+- modules_scan.py, compute_rva.py, stack_scan.py (scripts used)
+
+Feedback Hub text (short, copy-paste):
+Title: BSOD KMODE_EXCEPTION_NOT_HANDLED (storport.sys) on resume/boot
+
+Description:
+System experiences BSOD KMODE_EXCEPTION_NOT_HANDLED (C0000005). Analysis of dump shows repeated accesses inside storport.sys (RVAs ~0xC8A8, 0xC0A8, 0xC5E0, 0xC0E0) and kernel address 0xfffff8060d80bd4b. Behavior correlates with Fast Startup enabled and pagefile located on the affected storage device. Please symbolicate dump and advise whether this is a storport or kernel bug. Attached: full dump and analysis outputs.
+
+Please contact for more info or symbolicated analysis results.
