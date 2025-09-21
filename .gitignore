@@ -1,0 +1,41 @@
+# Ignore dump files and analysis outputs
+*.dmp
+*_output.txt
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+.env
+.venv/
+
+# IDE/editor
+.vscode/
+.idea/
+*.iml
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Symbol files (if you keep them locally, do not commit)
+*.pdb
+
+# secrets
+credentials.json
+*.pem
+*.key
+
+# Node/npm (if present)
+node_modules/
+dist/
+
+# Build artifacts
+*.egg-info/
